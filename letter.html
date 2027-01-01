@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For You ❤️</title>
+    <link rel="stylesheet" href="css/letter.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Envelope -->
+        <div id="envelopeSection">
+            <div class="envelope" onclick="showPassword()">
+                💌
+            </div>
+            <h2>A letter for you</h2>
+            <p>Click to open your surprise ❤️</p>
+        </div>
+
+        <!-- Password Screen -->
+        <div id="passwordSection" class="hidden">
+            <h2>🔐 A Little Secret</h2>
+            <p>Enter the password to open</p>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+            >
+
+            <button onclick="checkPassword()">Unlock ❤️</button>
+
+            <p id="error"></p>
+        </div>
+
+        <!-- Letter -->
+        <div id="letterSection" class="hidden">
+            <div class="letter">
+                <h2>😃</h2>
+
+                <p>
+                    naa nunchi nuv letter expect cheyadam nee murkathvam u know why nen em chepakarla endhuko anyways manam ilage kalakaalam sukha santhosham ga(🤣) kalisi undali ani koruthu yappie boorthaday😘
+                </p>
+
+                <p>❤️</p>
+
+                <button onclick="revealFace()">
+                    Click me 💗
+                </button>
+            </div>
+        </div>
+
+        <!-- Face Reveal -->
+        <div id="faceSection" class="hidden">
+
+    <h1 class="birthday-title">Happy Birthday! 🎂</h1>
+
+    <div class="portrait-wrapper">
+    <canvas id="particleCanvas"></canvas>
+    <img id="herPhoto"
+         src="images/her-photo.jpg"
+         alt="Birthday portrait">
+</div>
+
+    <img
+        id="herPhoto"
+        src="images/her-photo.jpg"
+        style="display:none"
+        alt="Birthday portrait"
+    >
+
+    <div class="butterfly butterfly-one">🦋</div>
+    <div class="butterfly butterfly-two">🦋</div>
+    <div class="butterfly butterfly-three">🦋</div>
+
+</div>
+
+</div>
+
+    </div>
+
+    <script src="js/letter.js"></script>
+
+</body>
+</html>
