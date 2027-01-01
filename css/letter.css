@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -103,71 +104,124 @@ button:hover {
     margin: 20px 0;
 }
 
-/* Face reveal */
+/* Full-screen particle scene */
+
+.container:has(#faceSection:not(.hidden)) {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
 #faceSection {
     position: relative;
-    width: 100%;
+    width: 100vw;
     min-height: 100vh;
-    padding: 15px 10px;
+    min-height: 100svh;
+    margin-left: calc(50% - 50vw);
+    padding: 28px 12px 35px;
     overflow: hidden;
-    animation: fadeIn 1.5s ease;
+    isolation: isolate;
+
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            rgba(74, 20, 70, 0.25), transparent 55%),
+        radial-gradient(ellipse at 15% 80%,
+            rgba(35, 35, 100, 0.18), transparent 50%),
+        #05040b;
+
+    animation: sceneAppear 2s ease;
+}
+
+@keyframes sceneAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .birthday-title {
+    position: relative;
+    z-index: 3;
     font-family: Georgia, serif;
-    font-size: clamp(32px, 5vw, 48px);
-    color: #ffb6c1;
-    margin: 10px 0 15px;
-    text-shadow: 0 0 20px #ff69b4;
+    font-size: clamp(30px, 5vw, 48px);
+    color: #ffd1e7;
+    margin: 5px 0 12px;
+    text-shadow:
+        0 0 8px #ff70c0,
+        0 0 22px #d52a9d,
+        0 0 45px #8c3dba;
 }
 
 .portrait-wrapper {
     position: relative;
-    width: 90%;
-    max-width: 750px;
-    height: min(75vh, 750px);
+    width: min(88vw, 620px);
+    aspect-ratio: 4 / 5;
     margin: 0 auto;
+    z-index: 2;
 }
 
-#particleCanvas,
-#herPhoto {
-    position: absolute;
-    inset: 0;
+#particleCanvas {
+    display: block;
     width: 100%;
     height: 100%;
 }
 
-#particleCanvas {
-    object-fit: contain;
-    z-index: 2;
-    transition: opacity 1.5s ease;
+.source-photo {
+    display: none;
 }
 
-#herPhoto {
-    object-fit: contain;
-    opacity: 0;
-    z-index: 1;
-    transition: opacity 2s ease;
-    filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.5));
-}
-
-#herPhoto.show {
-    opacity: 1;
-}
+/* Floating butterflies */
 
 .butterfly {
     position: absolute;
-    font-size: 30px;
+    z-index: 4;
+    font-size: clamp(20px, 3vw, 34px);
     pointer-events: none;
+    filter: drop-shadow(0 0 9px #ff72c8);
     animation: butterflyFloat 5s ease-in-out infinite alternate;
 }
 
+.butterfly-one {
+    left: 8%;
+    top: 35%;
+    animation-delay: 0s;
+}
+
+.butterfly-two {
+    right: 8%;
+    top: 48%;
+    animation-delay: 1.5s;
+}
+
+.butterfly-three {
+    left: 18%;
+    bottom: 10%;
+    animation-delay: 2.5s;
+}
+
+@keyframes butterflyFloat {
+    0% {
+        transform: translate(0, 0) rotate(-15deg);
+    }
+    100% {
+        transform: translate(25px, -35px) rotate(15deg);
+    }
+}
+
 @media (max-width: 600px) {
+    #faceSection {
+        padding-top: 35px;
+    }
+
     .portrait-wrapper {
-        height: 70vh;
+        width: 96vw;
     }
 
     .birthday-title {
         font-size: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .butterfly {
+        animation: none;
     }
 }

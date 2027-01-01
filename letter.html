@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,31 +9,24 @@
 </head>
 
 <body>
-
     <div class="container">
 
         <!-- Envelope -->
         <div id="envelopeSection">
-            <div class="envelope" onclick="showPassword()">
-                💌
-            </div>
+            <div class="envelope" onclick="showPassword()">💌</div>
             <h2>A letter for you</h2>
             <p>Click to open your surprise ❤️</p>
         </div>
 
-        <!-- Password Screen -->
+        <!-- Password -->
         <div id="passwordSection" class="hidden">
             <h2>🔐 A Little Secret</h2>
             <p>Enter the password to open</p>
 
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter password"
-            >
+            <input type="password" id="password"
+                   placeholder="Enter password">
 
             <button onclick="checkPassword()">Unlock ❤️</button>
-
             <p id="error"></p>
         </div>
 
@@ -42,47 +36,46 @@
                 <h2>😃</h2>
 
                 <p>
-                    naa nunchi nuv letter expect cheyadam nee murkathvam u know why nen em chepakarla endhuko anyways manam ilage kalakaalam sukha santhosham ga(🤣) kalisi undali ani koruthu yappie boorthaday😘
+                    naa nunchi nuv letter expect cheyadam nee murkathvam
+                    u know why nen em chepakarla endhuko anyways manam
+                    ilage kalakaalam sukha santhosham ga(🤣) kalisi
+                    undali ani koruthu yappie boorthaday😘
                 </p>
 
                 <p>❤️</p>
 
-                <button onclick="revealFace()">
-                    Click me 💗
-                </button>
+                <button onclick="revealFace()">Click me 💗</button>
             </div>
         </div>
 
-        <!-- Face Reveal -->
+        <!-- Flower Particle Portrait -->
         <div id="faceSection" class="hidden">
 
-    <h1 class="birthday-title">Happy Birthday! 🎂</h1>
+            <div class="birthday-title">
+                Happy Birthday! 🎂
+            </div>
 
-    <div class="portrait-wrapper">
-    <canvas id="particleCanvas"></canvas>
-    <img id="herPhoto"
-         src="images/her-photo.jpg"
-         alt="Birthday portrait">
-</div>
+            <div class="portrait-wrapper">
+                <canvas id="particleCanvas"></canvas>
+            </div>
 
-    <img
-        id="herPhoto"
-        src="images/her-photo.jpg"
-        style="display:none"
-        alt="Birthday portrait"
-    >
+            <!-- Source image used to create the particles.
+                 It is not displayed as a normal photograph. -->
+            <img
+                id="herPhoto"
+                src="images/her-photo.jpg"
+                alt=""
+                class="source-photo"
+            >
 
-    <div class="butterfly butterfly-one">🦋</div>
-    <div class="butterfly butterfly-two">🦋</div>
-    <div class="butterfly butterfly-three">🦋</div>
+            <div class="butterfly butterfly-one">🦋</div>
+            <div class="butterfly butterfly-two">🦋</div>
+            <div class="butterfly butterfly-three">🦋</div>
 
-</div>
-
-</div>
+        </div>
 
     </div>
 
     <script src="js/letter.js"></script>
-
 </body>
 </html>
